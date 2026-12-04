@@ -6,8 +6,8 @@
   "private": true,
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=22",
-    "npm": ">=10"
+    "node": ">=26",
+    "npm": ">=11"
   },
   "scripts": {
     "prebuild": "[ -d dist ] && rimraf dist || echo 'no dist to remove'",
@@ -43,12 +43,12 @@
     "typeorm": "^0.3.22"
   },
   "devDependencies": {
-    "@nestjs/cli": "^11.0.6",
+    "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^11.0.3",
     "@nestjs/testing": "^11.0.13",
     "@types/express": "^5.0.1",
     "@types/jest": "^29.5.14",
-    "@types/node": "^22.14.0",
+    "@types/node": "^26.6.11",
     "@types/supertest": "^6.0.3",
     "@typescript-eslint/eslint-plugin": "^8.29.0",
     "@typescript-eslint/parser": "^8.29.0",
@@ -64,6 +64,12 @@
     "tsconfig-paths": "^4.2.0",
     "typeorm-ts-node-commonjs": "^0.3.20",
     "typescript": "^5.8.2"
+  },
+  "overrides": {
+    "tar": "^8.1.2",
+    "typeorm": {
+      "glob": "^14.0.7"
+    }
   },
   "jest": {
     "moduleFileExtensions": [
