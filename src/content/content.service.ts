@@ -23,13 +23,13 @@ export class ContentService {
 
   update = async (id: number, contentDto: UpdateContentDTO) => {
     const content = await this.contentRepository.findOneBy({ id });
-    if (content === undefined) return undefined;
+    if (content === null) return null;
     await this.contentRepository.update({ id }, { ...contentDto });
     return await this.contentRepository.findOneBy({ id });
   };
   delete = async (id: number) => {
     const deleteContent = await this.contentRepository.findOneBy({ id });
-    if (deleteContent === undefined) return undefined;
+    if (deleteContent === null) return null;
     return await this.contentRepository.remove(deleteContent);
   };
 

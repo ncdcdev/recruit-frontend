@@ -41,4 +41,24 @@ describe('ContentService', () => {
     jest.spyOn(contentRepo, 'find').mockResolvedValue(result);
     expect(await service.findAll()).toBe(result);
   });
+
+  describe('存在しないIDの場合', () => {
+    beforeEach(() => {
+      jest.spyOn(contentRepo, 'findOneBy').mockResolvedValue(null);
+    });
+
+    it('findOne は null を返す', async () => {
+      expect(await service.findOne(99999)).toBeNull();
+    });
+
+    it('update は null を返し、更新しない', async () => {
+      expect(await service.update(99999, { title: 'x' })).toBeNull();
+      expect(contentRepo.update).not.toHaveBeenCalled();
+    });
+
+    it('delete は null を返し、削除しない', async () => {
+      expect(await service.delete(99999)).toBeNull();
+      expect(contentRepo.remove).not.toHaveBeenCalled();
+    });
+  });
 });
