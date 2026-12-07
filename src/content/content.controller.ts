@@ -46,7 +46,7 @@ export class ContentController {
   })
   async getContent(@Param('id') id: number): Promise<Content> {
     const res = await this.service.findOne(id);
-    if (res === undefined) throw new BadRequestException();
+    if (res === null) throw new BadRequestException();
     return res;
   }
 
@@ -75,7 +75,7 @@ export class ContentController {
     @Body() content: UpdateContentDTO,
   ) {
     const res = await this.service.update(id, content);
-    if (res === undefined) throw new BadRequestException();
+    if (res === null) throw new BadRequestException();
     return res;
   }
 
@@ -88,7 +88,7 @@ export class ContentController {
   })
   async deleteContent(@Param('id') id: number) {
     const res = await this.service.delete(id);
-    if (res == null) throw new BadRequestException();
+    if (res === null) throw new BadRequestException();
     return res;
   }
 }
